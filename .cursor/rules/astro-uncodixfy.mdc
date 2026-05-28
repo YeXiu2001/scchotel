@@ -1,0 +1,23 @@
+---
+description: Astro project rules with daisyUI-first styling and mandatory Uncodixfy UI guidance
+globs:
+  - "src/**/*.astro"
+  - "src/**/*.css"
+  - "src/**/*.ts"
+  - "src/**/*.js"
+  - "astro.config.*"
+alwaysApply: true
+---
+
+Read `/Users/raymart/Herd/scchotel/AGENTS.md` and `/Users/raymart/Herd/scchotel/Uncodixfy.md` before making changes.
+
+Rules for this project:
+
+- Use Astro best practices. Prefer `.astro` components and minimal client hydration.
+- Use the Astro docs MCP from `.vscode/mcp.json` when framework behavior is unclear.
+- Prefer daisyUI components and theme tokens first.
+- Use Tailwind utilities to support daisyUI layouts and spacing.
+- Fall back to pure Tailwind or custom CSS only when daisyUI cannot implement the requirement cleanly.
+- Do not produce default AI-style UI. Follow `Uncodixfy.md` strictly.
+- Keep layouts normal, functional, accessible, and restrained.
+- Run `npm run check` and `npm run build` after substantial changes.

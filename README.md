@@ -1,46 +1,32 @@
-# Astro Starter Kit: Basics
+# scchotel
 
-```sh
-npm create astro@latest -- --template basics
-```
+Astro project configured for:
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+- Astro-first implementation patterns
+- daisyUI-first component styling with Tailwind support
+- mandatory UI guidance from `Uncodixfy.md`
+- shared AI-agent instructions through `AGENTS.md`
 
-## 🚀 Project Structure
+## Commands
 
-Inside of your Astro project, you'll see the following folders and files:
+- `npm run dev` starts the local Astro dev server
+- `npm run dev:host` starts the dev server on the local network
+- `npm run check` runs Astro type and template checks
+- `npm run build` builds the site into `dist/`
+- `npm run preview` serves the production build locally
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+## Agent Files
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+- `/Users/raymart/Herd/scchotel/AGENTS.md` is the main repository instruction file
+- `/Users/raymart/Herd/scchotel/CLAUDE.md` mirrors the core rules for Claude-style agents
+- `/Users/raymart/Herd/scchotel/.cursor/rules/astro-uncodixfy.mdc` applies Cursor rules inside source files
+- `/Users/raymart/Herd/scchotel/.github/copilot-instructions.md` guides GitHub Copilot
+- `/Users/raymart/Herd/scchotel/Uncodixfy.md` is required reading before UI work
 
-## 🧞 Commands
+## Project Conventions
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Prefer `.astro` components and minimal hydration
+- Use daisyUI components and tokens before reaching for custom styling
+- Use Tailwind utilities to support layout, spacing, and edge cases
+- If daisyUI becomes a constraint, use Tailwind directly instead of forcing the component
+- Verify Astro-specific decisions with the Astro docs MCP configured in `.vscode/mcp.json`

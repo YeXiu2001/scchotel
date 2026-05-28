@@ -1,0 +1,12 @@
+{
+  "editor.formatOnSave": true,
+  "[astro]": {
+    "editor.defaultFormatter": "astro-build.astro-vscode"
+  },
+  "files.associations": {
+    "*.mdc": "markdown"
+  },
+  "tailwindCSS.includeLanguages": {
+    "astro": "html"
+  }
+}

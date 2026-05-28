@@ -1,5 +1,5 @@
 {
-  "name": "",
+  "name": "scchotel",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -7,13 +7,20 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "dev:host": "astro dev --host",
     "build": "astro build",
     "preview": "astro preview",
+    "check": "astro check",
     "astro": "astro"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.0",
     "astro": "^6.4.2",
     "tailwindcss": "^4.3.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "daisyui": "^5.5.20",
+    "typescript": "^6.0.3"
   }
 }
