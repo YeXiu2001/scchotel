@@ -1,29 +1,35 @@
 ---
-const facts = [
-	{ value: "4", label: "Room types" },
-	{ value: "2", label: "Available now" },
-	{ value: "PHP 5,900", label: "Starting nightly rate" },
-	{ value: "Pagadian", label: "City location" },
+const metrics = [
+	{ value: "20+", label: "Rooms" },
+	{ value: "10+", label: "Hotels Nationwide" },
+	{ value: "1000+", label: "Customers" },
 ];
 ---
 
-<section class="snapshot-section" aria-label="Hotel room summary">
+<section class="snapshot-section" aria-label="Hotel highlights">
 	<div class="mx-auto max-w-7xl px-5 lg:px-8">
-		<div class="snapshot-grid">
-			<div class="snapshot-copy">
-				<h2>Stay Details</h2>
-				<p>Room availability, rate range, and location are easy to scan before booking.</p>
+		<div class="metric-grid">
+			{
+				metrics.map((metric) => (
+					<div class="metric-card">
+						<p class="metric-value">{metric.value}</p>
+						<p class="metric-label">{metric.label}</p>
+					</div>
+				))
+			}
+			<div class="metric-card rating-card">
+				<div class="rating-line">
+					<span class="metric-value">4.1</span>
+					<span class="rating-stars" aria-label="4.1 out of 5 stars">
+						<span>★</span>
+						<span>★</span>
+						<span>★</span>
+						<span>★</span>
+						<span class="muted-star">★</span>
+					</span>
+				</div>
+				<p class="metric-label">Guest Rating</p>
 			</div>
-			<dl class="snapshot-facts">
-				{
-					facts.map((fact) => (
-						<div>
-							<dt>{fact.label}</dt>
-							<dd>{fact.value}</dd>
-						</div>
-					))
-				}
-			</dl>
 		</div>
 	</div>
 </section>
