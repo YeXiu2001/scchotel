@@ -1,16 +1,27 @@
 ---
 import "../styles/global.css";
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = "SCC Hotel Pagadian",
+	description = "A luxury hotel website for viewing rooms, availability, nightly pricing, and booking a stay in Pagadian, Philippines.",
+} = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="pastel">
+<html lang="en" data-theme="scchotel">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
+		<meta name="description" content={description} />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>{title}</title>
 	</head>
 	<body>
 		<slot />

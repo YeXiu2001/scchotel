@@ -1,11 +1,18 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import ContactSection from "../components/ContactSection.astro";
+import HeroSection from "../components/HeroSection.astro";
+import RoomsSection from "../components/RoomsSection.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="SCC Hotel Pagadian | Luxury Rooms and Booking" description="Book a composed luxury stay in Pagadian, Philippines. View SCC Hotel rooms, availability, and nightly rates.">
+	<SiteHeader />
+	<main>
+		<HeroSection />
+		<RoomsSection />
+		<ContactSection />
+	</main>
+	<SiteFooter />
 </Layout>

@@ -1,30 +1,31 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @plugin "daisyui";
 @plugin "daisyui/theme" {
   name: "scchotel";
   default: true;
-  prefersdark: true;
-  color-scheme: "dark";
-  --color-base-100: #0f0f0f;
-  --color-base-200: #151515;
-  --color-base-300: #1a1a1a;
-  --color-base-content: #f5f5f5;
-  --color-primary: #00d4aa;
-  --color-primary-content: #062a22;
-  --color-secondary: #00a3cc;
-  --color-secondary-content: #04232b;
-  --color-accent: #ff6b9d;
-  --color-accent-content: #34111f;
-  --color-neutral: #242424;
-  --color-neutral-content: #ededed;
-  --color-info: #52b7d8;
-  --color-info-content: #082430;
-  --color-success: #59c389;
-  --color-success-content: #0d2616;
-  --color-warning: #d4a24c;
-  --color-warning-content: #2b1c07;
-  --color-error: #d86c6c;
-  --color-error-content: #2e1010;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: #fbfaf7;
+  --color-base-200: #f1eee7;
+  --color-base-300: #ded7ca;
+  --color-base-content: #1d1a15;
+  --color-primary: #9d7b37;
+  --color-primary-content: #fffaf0;
+  --color-secondary: #667055;
+  --color-secondary-content: #fbfaf7;
+  --color-accent: #b89a55;
+  --color-accent-content: #171109;
+  --color-neutral: #2a261f;
+  --color-neutral-content: #fbfaf7;
+  --color-info: #6d8177;
+  --color-info-content: #fbfaf7;
+  --color-success: #58764a;
+  --color-success-content: #fbfaf7;
+  --color-warning: #b98132;
+  --color-warning-content: #171109;
+  --color-error: #a9584f;
+  --color-error-content: #fff7f4;
   --radius-selector: 0.5rem;
   --radius-field: 0.5rem;
   --radius-box: 0.5rem;
@@ -33,4 +34,451 @@
   --border: 1px;
   --depth: 0;
   --noise: 0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Instrument Sans", sans-serif;
+    background: #fbfaf7;
+    color: #1d1a15;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+
+  h1 {
+    max-width: 11ch;
+    font-size: clamp(3rem, 8vw, 6.75rem);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: 0;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 3.75rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+@layer components {
+  .site-header {
+    position: fixed;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-base-content) 12%, transparent);
+    background: color-mix(in srgb, var(--color-base-100) 92%, transparent);
+    backdrop-filter: blur(10px);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--color-base-content);
+    font-weight: 600;
+  }
+
+  .brand-mark {
+    display: inline-grid;
+    height: 2rem;
+    min-width: 2.6rem;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 70%, transparent);
+    border-radius: 0.5rem;
+    color: var(--color-primary);
+    font-size: 0.8rem;
+  }
+
+  .nav-link,
+  .footer-link {
+    color: color-mix(in srgb, var(--color-base-content) 72%, transparent);
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+
+  .nav-link:hover,
+  .footer-link:hover {
+    color: var(--color-base-content);
+  }
+
+  .hero-section {
+    position: relative;
+    overflow: hidden;
+    background-image: var(--hero-image);
+    background-position: center;
+    background-size: cover;
+    color: #fffaf0;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgb(18 14 9 / 44%);
+  }
+
+  .hero-kicker {
+    margin-bottom: 1rem;
+    color: #f3d991;
+    font-weight: 600;
+  }
+
+  .hero-subcopy {
+    color: rgb(255 250 240 / 86%);
+  }
+
+  .hero-outline {
+    border: 1px solid rgb(255 250 240 / 55%);
+    background: transparent;
+    color: #fffaf0;
+  }
+
+  .hero-outline:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-primary-content);
+  }
+
+  .section-block {
+    scroll-margin-top: 4.5rem;
+  }
+
+  .section-heading {
+    max-width: 48rem;
+  }
+
+  .section-heading p {
+    margin-top: 1rem;
+    color: color-mix(in srgb, var(--color-base-content) 68%, transparent);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .filter-tabs {
+    display: inline-flex;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--color-base-content) 16%, transparent);
+    border-radius: 0.5rem;
+    background: var(--color-base-200);
+  }
+
+  .filter-tabs label {
+    cursor: pointer;
+    border-right: 1px solid color-mix(in srgb, var(--color-base-content) 12%, transparent);
+    color: color-mix(in srgb, var(--color-base-content) 72%, transparent);
+    padding: 0.7rem 1rem;
+    font-size: 0.95rem;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .filter-tabs label:last-child {
+    border-right: 0;
+  }
+
+  #filter-all:checked ~ .filter-tabs label[for="filter-all"],
+  #filter-available:checked ~ .filter-tabs label[for="filter-available"],
+  #filter-unavailable:checked ~ .filter-tabs label[for="filter-unavailable"] {
+    background: var(--color-primary);
+    color: var(--color-primary-content);
+  }
+
+  .room-list {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .room-showcase {
+    display: grid;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--color-base-content) 11%, transparent);
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, var(--color-base-100) 86%, white);
+  }
+
+  .room-gallery {
+    position: relative;
+    min-height: 21rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-base-content) 10%, transparent);
+    background: var(--color-base-200);
+  }
+
+  .room-slides {
+    position: relative;
+    height: 100%;
+    min-height: 21rem;
+  }
+
+  .room-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 160ms ease;
+  }
+
+  .room-slide.is-active {
+    opacity: 1;
+    z-index: 1;
+  }
+
+  .room-slide img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    opacity: 0.96;
+  }
+
+  .room-slide figcaption {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    z-index: 2;
+    border-radius: 0.5rem;
+    background: rgb(29 26 21 / 78%);
+    color: #fffaf0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.45rem 0.6rem;
+  }
+
+  .carousel-controls {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 3;
+    display: inline-grid;
+    grid-template-columns: 2.35rem minmax(4rem, auto) 2.35rem;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid rgb(255 250 240 / 40%);
+    border-radius: 0.5rem;
+    background: rgb(29 26 21 / 78%);
+    color: #fffaf0;
+  }
+
+  .carousel-controls button {
+    height: 2.35rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-size: 1.35rem;
+    line-height: 1;
+  }
+
+  .carousel-controls button:hover {
+    background: rgb(255 250 240 / 14%);
+  }
+
+  .carousel-controls span {
+    border-inline: 1px solid rgb(255 250 240 / 24%);
+    padding-inline: 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .room-summary {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.25rem;
+  }
+
+  .room-topline {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .room-topline p {
+    margin-top: 0.35rem;
+    color: color-mix(in srgb, var(--color-base-content) 64%, transparent);
+    font-size: 0.95rem;
+  }
+
+  .room-description {
+    max-width: 38rem;
+    color: color-mix(in srgb, var(--color-base-content) 74%, transparent);
+    line-height: 1.7;
+  }
+
+  .room-features {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .room-features li {
+    border-top: 1px solid color-mix(in srgb, var(--color-base-content) 12%, transparent);
+    color: color-mix(in srgb, var(--color-base-content) 72%, transparent);
+    padding-block: 0.75rem;
+    font-size: 0.94rem;
+  }
+
+  .room-booking {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-base-content) 12%, transparent);
+    padding-top: 1.15rem;
+  }
+
+  .availability {
+    flex: 0 0 auto;
+    border: 1px solid currentColor;
+    border-radius: 0.5rem;
+    padding: 0.35rem 0.55rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .is-available {
+    color: var(--color-success);
+  }
+
+  .is-unavailable {
+    color: color-mix(in srgb, var(--color-base-content) 48%, transparent);
+  }
+
+  .price {
+    color: var(--color-base-content);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .nightly-rate {
+    color: color-mix(in srgb, var(--color-base-content) 60%, transparent);
+    font-size: 0.9rem;
+  }
+
+  #filter-available:checked ~ .room-list .room-showcase[data-status="unavailable"],
+  #filter-unavailable:checked ~ .room-list .room-showcase[data-status="available"] {
+    display: none;
+  }
+
+  .booking-form,
+  .location-panel {
+    border: 1px solid color-mix(in srgb, var(--color-base-content) 11%, transparent);
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, var(--color-base-100) 84%, white);
+    padding: 1.25rem;
+  }
+
+  .booking-form .label-text {
+    margin-bottom: 0.45rem;
+    color: color-mix(in srgb, var(--color-base-content) 78%, transparent);
+    font-size: 0.92rem;
+  }
+
+  .booking-form .form-control {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .input,
+  .select,
+  .textarea {
+    background: var(--color-base-200);
+  }
+
+  .message-control,
+  .message-control .textarea {
+    width: 100%;
+  }
+
+  .map-frame {
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--color-base-content) 12%, transparent);
+    border-radius: 0.5rem;
+    background: var(--color-base-300);
+  }
+
+  .map-frame iframe {
+    display: block;
+    height: min(56vw, 31rem);
+    min-height: 22rem;
+    width: 100%;
+    border: 0;
+  }
+
+  .location-link {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  .location-link:hover {
+    color: var(--color-accent);
+  }
+
+  .contact-lines {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .contact-lines a {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  .contact-lines a:hover {
+    color: var(--color-accent);
+  }
+
+  @media (min-width: 760px) {
+    .room-showcase {
+      grid-template-columns: minmax(0, 1.08fr) minmax(22rem, 0.92fr);
+    }
+
+    .room-gallery {
+      min-height: 27rem;
+      border-right: 1px solid color-mix(in srgb, var(--color-base-content) 10%, transparent);
+      border-bottom: 0;
+    }
+
+    .room-slides {
+      min-height: 27rem;
+    }
+
+    .room-summary {
+      padding: 1.75rem;
+    }
+
+    .room-features {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .room-features li {
+      border-bottom: 1px solid color-mix(in srgb, var(--color-base-content) 12%, transparent);
+    }
+  }
 }

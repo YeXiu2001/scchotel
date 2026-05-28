@@ -1,0 +1,22 @@
+---
+import heroImage from "../assets/images/hero_image.jpg";
+---
+
+<section id="home" class="hero-section" style={`--hero-image: url(${heroImage.src});`}>
+	<div class="hero-overlay"></div>
+	<div class="relative z-10 mx-auto flex min-h-[86svh] w-full max-w-7xl items-center px-5 pb-16 pt-24 lg:px-8">
+		<div class="max-w-2xl">
+			<p class="hero-kicker">SCC Hotel Pagadian</p>
+			<h1>A composed stay in the heart of Pagadian.</h1>
+			<p class="hero-subcopy mt-5 max-w-xl text-lg leading-8">
+				Quiet rooms, attentive service, and a polished setting for guests who want comfort without excess.
+			</p>
+			<div class="mt-8 flex flex-wrap gap-3">
+				<a href="#contact" class="btn btn-primary">Book Now</a>
+				<a href="#rooms" class="btn hero-outline">
+					View Rooms
+				</a>
+			</div>
+		</div>
+	</div>
+</section>

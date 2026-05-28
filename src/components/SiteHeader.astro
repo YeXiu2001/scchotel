@@ -1,0 +1,29 @@
+---
+const navItems = [
+	{ href: "#home", label: "Home" },
+	{ href: "#rooms", label: "Rooms" },
+	{ href: "#contact", label: "Contact Us" },
+];
+---
+
+<header class="site-header">
+	<nav class="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Primary navigation">
+		<a href="#home" class="brand" aria-label="SCC Hotel home">
+			<span class="brand-mark">SCC</span>
+			<span>Hotel</span>
+		</a>
+
+		<div class="hidden items-center gap-7 md:flex">
+			{
+				navItems.map((item) => (
+					<a href={item.href} class="nav-link">
+						{item.label}
+					</a>
+				))
+			}
+		</div>
+
+		<a href="#contact" class="btn btn-primary btn-sm">Book Now</a>
+	</nav>
+</header>
+

@@ -1,0 +1,91 @@
+<section id="contact" class="section-block border-t border-base-content/10 bg-base-200">
+	<div class="mx-auto grid max-w-7xl gap-8 px-5 py-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:px-8 lg:py-20">
+		<div>
+			<div class="section-heading">
+				<h2>Contact Us</h2>
+				<p>Request a room and our reservations team will confirm availability and next steps.</p>
+			</div>
+
+			<form class="booking-form mt-8" action="#contact" method="post">
+				<div class="grid gap-4 sm:grid-cols-2">
+					<label class="form-control">
+						<span class="label-text">Full name</span>
+						<input class="input input-bordered" type="text" name="name" autocomplete="name" required />
+					</label>
+					<label class="form-control">
+						<span class="label-text">Email address</span>
+						<input class="input input-bordered" type="email" name="email" autocomplete="email" required />
+					</label>
+				</div>
+
+				<div class="mt-4 grid gap-4 sm:grid-cols-2">
+					<label class="form-control">
+						<span class="label-text">Check-in</span>
+						<input class="input input-bordered" type="date" name="check-in" required />
+					</label>
+					<label class="form-control">
+						<span class="label-text">Check-out</span>
+						<input class="input input-bordered" type="date" name="check-out" required />
+					</label>
+				</div>
+
+				<div class="mt-4 grid gap-4 sm:grid-cols-2">
+					<label class="form-control">
+						<span class="label-text">Room</span>
+						<select class="select select-bordered" name="room" required>
+							<option value="">Select a room</option>
+							<option>Premier King</option>
+							<option>Executive Suite</option>
+							<option>Deluxe Twin</option>
+							<option>Family Residence</option>
+						</select>
+					</label>
+					<label class="form-control">
+						<span class="label-text">Guests</span>
+						<input class="input input-bordered" type="number" name="guests" min="1" max="4" value="2" required />
+					</label>
+				</div>
+
+				<label class="form-control message-control mt-4">
+					<span class="label-text">Message</span>
+					<textarea class="textarea textarea-bordered min-h-28" name="message" placeholder="Arrival time, special requests, or preferred room details"></textarea>
+				</label>
+
+				<button class="btn btn-primary mt-6" type="submit">Book Now</button>
+			</form>
+		</div>
+
+		<div class="location-panel">
+			<div class="map-frame">
+				<iframe
+					title="Google map showing Pagadian, Philippines"
+					src="https://maps.google.com/maps?q=7.826446%2C123.438749&t=&z=15&ie=UTF8&iwloc=&output=embed"
+					loading="lazy"
+					referrerpolicy="no-referrer-when-downgrade"
+				></iframe>
+			</div>
+			<div class="mt-5 grid gap-4 sm:grid-cols-2">
+				<div>
+					<h3>Pagadian, Philippines</h3>
+					<p class="mt-2 text-base-content/70">A central stay for business travel, family visits, and weekend escapes in Zamboanga del Sur.</p>
+					<a
+						class="location-link mt-3 inline-flex"
+						href="https://www.google.com/maps/search/?api=1&query=7.826446%2C123.438749"
+						target="_blank"
+						rel="noreferrer"
+					>
+						Open in Google Maps
+					</a>
+				</div>
+				<div>
+					<h3>Reservations</h3>
+					<p class="mt-2 text-base-content/70">Front desk support is available daily for room inquiries and booking confirmation.</p>
+					<div class="contact-lines mt-3">
+						<a href="mailto:testemail@gmail.com">testemail@gmail.com</a>
+						<a href="tel:+639123212354">09123212354</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
